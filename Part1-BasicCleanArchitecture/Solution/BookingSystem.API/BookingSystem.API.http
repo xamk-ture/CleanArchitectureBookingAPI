@@ -1,0 +1,121 @@
+@BookingSystem.API_HostAddress = http://localhost:5000
+
+### Get all resources
+GET {{BookingSystem.API_HostAddress}}/api/resources
+Accept: application/json
+
+###
+
+### Get specific resource
+GET {{BookingSystem.API_HostAddress}}/api/resources/1
+Accept: application/json
+
+###
+
+### Create a new resource
+POST {{BookingSystem.API_HostAddress}}/api/resources
+Content-Type: application/json
+
+{
+  "name": "Kokoushuone C",
+  "type": "Room",
+  "description": "Neuvotteluhuone, 6 henkilöä",
+  "isAvailable": true
+}
+
+###
+
+### Get all bookings
+GET {{BookingSystem.API_HostAddress}}/api/bookings
+Accept: application/json
+
+###
+
+### Get specific booking
+GET {{BookingSystem.API_HostAddress}}/api/bookings/1
+Accept: application/json
+
+###
+
+### Create a new booking
+POST {{BookingSystem.API_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "resourceId": 1,
+  "bookedBy": "Marko Virtanen",
+  "startTime": "2026-02-03T14:00:00",
+  "endTime": "2026-02-03T16:00:00"
+}
+
+###
+
+### Try to create overlapping booking (should fail!)
+POST {{BookingSystem.API_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "resourceId": 1,
+  "bookedBy": "Liisa Korhonen",
+  "startTime": "2026-02-03T15:00:00",
+  "endTime": "2026-02-03T17:00:00"
+}
+
+###
+
+### Create another valid booking
+POST {{BookingSystem.API_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "resourceId": 2,
+  "bookedBy": "Pekka Nieminen",
+  "startTime": "2026-02-04T10:00:00",
+  "endTime": "2026-02-04T12:00:00"
+}
+
+###
+
+### Cancel a booking
+DELETE {{BookingSystem.API_HostAddress}}/api/bookings/1
+
+###
+
+### Test validation: booking in the past (should fail)
+POST {{BookingSystem.API_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "resourceId": 1,
+  "bookedBy": "Test User",
+  "startTime": "2020-01-01T10:00:00",
+  "endTime": "2020-01-01T12:00:00"
+}
+
+###
+
+### Test validation: end before start (should fail)
+POST {{BookingSystem.API_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "resourceId": 1,
+  "bookedBy": "Test User",
+  "startTime": "2026-02-03T16:00:00",
+  "endTime": "2026-02-03T14:00:00"
+}
+
+###
+
+### Test validation: too long booking (should fail)
+POST {{BookingSystem.API_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "resourceId": 1,
+  "bookedBy": "Test User",
+  "startTime": "2026-02-03T08:00:00",
+  "endTime": "2026-02-03T20:00:00"
+}
+
+###
